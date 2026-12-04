@@ -1,2 +1,34 @@
-# mirtillo
-fast CIFAR dataset loader for PyTorch
+# Mirtillo
+
+Hugging face datasets wrapper to load datasets easier and match the style of `torchvision` default PyTorch datasets.
+
+## Installation
+
+Use PyPI:
+
+```bash
+pip install mirtillo
+```
+
+## Usage
+
+Make sure you import PyTorch before mirtillo:
+
+```py
+import torch
+from mirtillo import mirtillo
+
+dataset = mirtillo("cifar") 
+```
+
+
+## Mappings
+
+- cifar": uoft-cs/cifar10"
+- cifar10": uoft-cs/cifar10"
+- cifar100": uoft-cs/cifar100"
+- mnist": ylecun/mnist"
+- fashionmnist": zalando-datasets/fashion_mnist"
+- fashion-mnist": zalando-datasets/fashion_mnist"
+- fashion_nmnist": zalando-datasets/fashion_mnist"
+- imagenette": frgfm/imagenette"
