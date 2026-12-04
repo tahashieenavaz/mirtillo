@@ -15,4 +15,5 @@ class MirtilloWrapper(Dataset):
         return self.get_length()
 
     def __getitem__(self, key: any):
-        return self.dataset[key]
+        item = self.dataset[key]
+        return (item["img"], torch.tensor(item["label"], dtype=torch.long))
