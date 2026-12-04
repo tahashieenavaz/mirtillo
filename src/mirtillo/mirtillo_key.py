@@ -13,7 +13,7 @@ class MirtilloKey:
         }
 
     def process(self):
-        if self.key in self.replacements:
+        if self.key in self.replacements and not self.key.startswith("raw:"):
             return self.replacements[self.key]
 
         # did not find the key
