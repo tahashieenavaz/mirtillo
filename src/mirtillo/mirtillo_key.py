@@ -5,6 +5,11 @@ class MirtilloKey:
             "cifar": "uoft-cs/cifar10",
             "cifar10": "uoft-cs/cifar10",
             "cifar100": "uoft-cs/cifar100",
+            "mnist": "ylecun/mnist",
+            "fashionmnist": "zalando-datasets/fashion_mnist",
+            "fashion-mnist": "zalando-datasets/fashion_mnist",
+            "fashion_nmnist": "zalando-datasets/fashion_mnist",
+            "imagenette": "frgfm/imagenette",
         }
 
     def process(self):
