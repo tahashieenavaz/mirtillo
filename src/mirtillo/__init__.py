@@ -1,1 +1,1 @@
-from .MirtilloWrapper import MirtilloWrapper
+from .mirtillo_wrapper import MirtilloWrapper
