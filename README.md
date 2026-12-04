@@ -18,17 +18,17 @@ Make sure you import PyTorch before mirtillo:
 import torch
 from mirtillo import mirtillo
 
-dataset = mirtillo("cifar") 
+dataset = mirtillo(cifar) 
 ```
 
 
 ## Mappings
 
-- cifar": uoft-cs/cifar10"
-- cifar10": uoft-cs/cifar10"
-- cifar100": uoft-cs/cifar100"
-- mnist": ylecun/mnist"
-- fashionmnist": zalando-datasets/fashion_mnist"
-- fashion-mnist": zalando-datasets/fashion_mnist"
-- fashion_mnist": zalando-datasets/fashion_mnist"
-- imagenette": frgfm/imagenette"
+- cifar: uoft-cs/cifar10
+- cifar10: uoft-cs/cifar10
+- cifar100: uoft-cs/cifar100
+- mnist: ylecun/mnist
+- fashionmnist: zalando-datasets/fashion_mnist
+- fashion-mnist: zalando-datasets/fashion_mnist
+- fashion_mnist: zalando-datasets/fashion_mnist
+- imagenette: frgfm/imagenette
