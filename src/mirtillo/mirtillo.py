@@ -1,6 +1,8 @@
 import datasets
 from .mirtillo_wrapper import MirtilloWrapper
+from .mirtillo_key import MirtilloKey
 
 
 def mirtillo(key: str):
-    return MirtilloWrapper(datasets.load_dataset(key))
+    processed_key = MirtilloKey(key).process()
+    return MirtilloWrapper(datasets.load_dataset(processed_key))
