@@ -18,7 +18,7 @@ Make sure you import PyTorch before mirtillo:
 import torch
 from mirtillo import mirtillo
 
-dataset = mirtillo(cifar) 
+dataset = mirtillo("cifar") 
 ```
 
 
