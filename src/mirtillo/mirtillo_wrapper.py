@@ -1,6 +1,6 @@
 import torch
 from datasets.dataset_dict import DatasetDict
-from torch.utils.dataset import Dataset
+from torch.utils.data import Dataset
 from functools import cache
 
 
