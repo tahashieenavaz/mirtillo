@@ -18,6 +18,7 @@ Make sure you import PyTorch before mirtillo:
 import torch
 from mirtillo import mirtillo
 
+# cifar is an alias for cifar10
 dataset = mirtillo("cifar") 
 
 # get the test split on cifar10 dataset
