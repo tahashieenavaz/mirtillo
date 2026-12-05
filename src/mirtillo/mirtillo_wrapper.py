@@ -1,13 +1,47 @@
 import torch
+import torchvision
+from torchvision.transforms import v2
+from typing import Optional
 from datasets.dataset_dict import DatasetDict
 from functools import cache
 
 
 class MirtilloWrapper(torch.utils.data.Dataset):
-    def __init__(self, dataset: DatasetDict, split: str = None):
+    def __init__(
+        self,
+        dataset: DatasetDict,
+        split: str = None,
+        transforms: Optional[any] = None,
+    ):
         self.dataset = dataset
         self.split = self._process_split(split=split, dataset=dataset)
         self.type_key = self._determine_type_key(dataset=dataset)
+
+        if transforms is not None:
+            for index, transform in enumerate(transforms):
+                if isinstance(transform, str):
+                    if transform in {"totensor", "tensor", "to-tensor", "to_tensor"}:
+                        transforms[index] = v2.Compose(
+                            [v2.ToImage(), v2.ToDtype(torch.float32, scale=True)]
+                        )
+                    elif transform in {"normalize-gray"}:
+                        transforms[index] = v2.Normalize((0.5,), (0.5,))
+                    elif transform in {"normalize-rgb"}:
+                        transforms[index] = v2.Normalize(
+                            (0.5, 0.5, 0.5), (0.5, 0.5, 0.5)
+                        )
+                elif isinstance(
+                    transform, torchvision.transforms.v2._transform.Transform
+                ):
+                    transforms[index] = transform
+                elif issubclass(
+                    transform, torchvision.transforms.v2._transform.Transform
+                ):
+                    transforms[index] = transform()
+        if transforms:
+            self.transforms = torchvision.transforms.v2.Compose(transforms)
+        else:
+            self.transforms = None
 
     def _process_split(self, split: str, dataset: DatasetDict):
         if split is None:
@@ -47,4 +81,11 @@ class MirtilloWrapper(torch.utils.data.Dataset):
 
     def __getitem__(self, key: any):
         item = self.dataset[self.split][key]
-        return (item[self.type_key], torch.tensor(item["label"], dtype=torch.long))
+
+        x = item[self.type_key]
+        if self.transforms:
+            x = self.transforms(x)
+        return (
+            x,
+            torch.tensor(item["label"], dtype=torch.long),
+        )
