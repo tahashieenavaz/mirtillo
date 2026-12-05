@@ -43,7 +43,7 @@ class MirtilloWrapper(torch.utils.data.Dataset):
                 elif isinstance(
                     transform, torchvision.transforms.v2._transform.Transform
                 ):
-                    transforms[index] = transform
+                    continue
                 elif issubclass(
                     transform, torchvision.transforms.v2._transform.Transform
                 ):
