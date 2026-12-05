@@ -18,13 +18,13 @@ class MirtilloWrapper(Dataset):
                 return dataset.keys()[0]
         return split
 
-    def _determine_type_key(self):
+    def _determine_type_key(self, dataset):
         if self.split is None:
             raise Exception(
                 "Calling MirtilloWrapper._determine_type before _process_split is not possible"
             )
 
-        instance = self.dataset[self.split][0]
+        instance = dataset[self.split][0]
         if "text" in instance:
             return "text"
 
