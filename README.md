@@ -19,6 +19,15 @@ import torch
 from mirtillo import mirtillo
 
 dataset = mirtillo("cifar") 
+
+# get the test split on cifar10 dataset
+dataset = mirtillo("cifar10", split="test") 
+
+# get the list of splits
+cifar_splits = mirtillo("cifar10").get_splits()
+
+# get normalized cifar images
+cifar_splits = mirtillo("cifar10", transforms=["totensor", "normalize-rgb-imagenet"]).get_splits()
 ```
 
 
