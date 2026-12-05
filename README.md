@@ -48,6 +48,6 @@ cifar_splits = mirtillo("cifar10").get_splits()
 - tiny-imagenet: zh-plus/tiny-imagenet
 - tiny_imagenet: zh-plus/tiny-imagenet
 
-### Blocked Mappings
+### Blocked Datasets
 
-- normalize_gray_transform
+- frgfm/imagenette
