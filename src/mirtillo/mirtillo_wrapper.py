@@ -6,6 +6,7 @@ from datasets.dataset_dict import DatasetDict
 from functools import cache
 from mirtillo.transforms import normalize_rgb_clip_transform
 from mirtillo.transforms import to_tensor_transform
+from mirtillo.transforms import normalize_gray_transform
 
 
 class MirtilloWrapper(torch.utils.data.Dataset):
@@ -25,7 +26,7 @@ class MirtilloWrapper(torch.utils.data.Dataset):
                     if transform in {"totensor", "tensor", "to-tensor", "to_tensor"}:
                         transforms[index] = to_tensor_transform()
                     elif transform in {"normalize-gray"}:
-                        transforms[index] = v2.Normalize(mean=[0.5], std=[0.5])
+                        transforms[index] = normalize_gray_transform(mean=0.5, std=0.5)
                     elif transform in {"normalize-rgb"}:
                         transforms[index] = v2.Normalize(
                             mean=[0.5, 0.5, 0.5], std=[0.5, 0.5, 0.5]
