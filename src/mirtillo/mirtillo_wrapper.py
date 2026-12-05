@@ -1,10 +1,9 @@
 import torch
 from datasets.dataset_dict import DatasetDict
-from torch.utils.data import Dataset
 from functools import cache
 
 
-class MirtilloWrapper(Dataset):
+class MirtilloWrapper(torch.utils.data.Dataset):
     def __init__(self, dataset: DatasetDict, split: str = None):
         self.dataset = dataset
         self.split = self._process_split(split=split, dataset=dataset)
