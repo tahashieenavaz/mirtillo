@@ -22,7 +22,7 @@ dataset = mirtillo("cifar")
 ```
 
 
-## Mappings
+## Dataset Mappings
 
 - cifar: uoft-cs/cifar10
 - cifar10: uoft-cs/cifar10
