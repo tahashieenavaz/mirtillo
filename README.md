@@ -27,7 +27,10 @@ dataset = mirtillo("cifar10", split="test")
 cifar_splits = mirtillo("cifar10").get_splits()
 
 # get normalized cifar images
-cifar_splits = mirtillo("cifar10", transforms=["totensor", "normalize-rgb-imagenet"]).get_splits()
+normalized_cifar = mirtillo("cifar10", transforms=["totensor", "normalize-rgb-imagenet"])
+
+# get the list of available splits
+cifar_splits = mirtillo("cifar10").get_splits()
 ```
 
 
