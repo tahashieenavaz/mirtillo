@@ -25,15 +25,23 @@ class MirtilloWrapper(Dataset):
             )
 
         instance = dataset[self.split][0]
+
         if "text" in instance:
             return "text"
 
         if "img" in instance:
             return "img"
 
+        if "image" in instance:
+            return "image"
+
     @cache
     def get_length(self):
         return len(self.dataset)
+
+    @cache
+    def get_splits(self):
+        return self.dataset.keys()
 
     def __len__(self):
         return self.get_length()
