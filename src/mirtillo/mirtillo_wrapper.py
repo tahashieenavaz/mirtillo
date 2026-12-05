@@ -86,6 +86,14 @@ class MirtilloWrapper(torch.utils.data.Dataset):
     def get_splits(self):
         return self.dataset.keys()
 
+    def set_split(self, split: str):
+        if split not in self.get_splits():
+            raise Exception(
+                f"Unknown split was passed. The split must be in {self.get_splits()}."
+            )
+
+        self.split = split
+
     def __len__(self):
         return self.get_length()
 
