@@ -1,1 +1,2 @@
-from .normalize_clip import normalize_clip
+from .normalize_rgb_clip_transform import normalize_rgb_clip_transform
+from .to_tensor_transform import to_tensor_transform
