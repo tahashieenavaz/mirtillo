@@ -32,3 +32,6 @@ dataset = mirtillo("cifar")
 - fashion-mnist: zalando-datasets/fashion_mnist
 - fashion_mnist: zalando-datasets/fashion_mnist
 - imagenette: frgfm/imagenette
+- tinyimagenet: zh-plus/tiny-imagenet
+- tiny-imagenet: zh-plus/tiny-imagenet
+- tiny_imagenet: zh-plus/tiny-imagenet
