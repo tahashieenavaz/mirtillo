@@ -76,14 +76,6 @@ class MirtilloWrapper(torch.utils.data.Dataset):
         if "image" in instance:
             return "image"
 
-    @cache
-    def get_length(self):
-        return len(self.dataset)
-
-    @cache
-    def get_splits(self):
-        return self.dataset.keys()
-
     def set_split(self, split: str):
         if split not in self.get_splits():
             raise Exception(
@@ -91,6 +83,14 @@ class MirtilloWrapper(torch.utils.data.Dataset):
             )
 
         self.split = split
+
+    @cache
+    def get_length(self):
+        return len(self.dataset)
+
+    @cache
+    def get_splits(self):
+        return self.dataset.keys()
 
     def __len__(self):
         return self.get_length()
