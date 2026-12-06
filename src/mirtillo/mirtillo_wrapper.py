@@ -7,6 +7,7 @@ from functools import cache
 from mirtillo.transforms import normalize_rgb_clip_transform
 from mirtillo.transforms import to_tensor_transform
 from mirtillo.transforms import normalize_gray_transform
+from mirtillo.transforms import normalize_rgb_imagenet_transform
 
 
 class MirtilloWrapper(torch.utils.data.Dataset):
@@ -32,9 +33,7 @@ class MirtilloWrapper(torch.utils.data.Dataset):
                             mean=[0.5, 0.5, 0.5], std=[0.5, 0.5, 0.5]
                         )
                     elif transform in {"normalize-rgb-imagenet"}:
-                        transforms[index] = v2.Normalize(
-                            mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225]
-                        )
+                        transforms[index] = normalize_rgb_imagenet_transform()
                     elif transform in {"normalize-rgb-clip"}:
                         transforms[index] = normalize_rgb_clip_transform()
 

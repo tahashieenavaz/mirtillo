@@ -1,3 +1,4 @@
 from .normalize_rgb_clip_transform import normalize_rgb_clip_transform
 from .to_tensor_transform import to_tensor_transform
 from .normalize_gray_transform import normalize_gray_transform
+from .normalize_rgb_imagenet_transform import normalize_rgb_imagenet_transform
