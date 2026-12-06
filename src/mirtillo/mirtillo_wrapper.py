@@ -36,6 +36,9 @@ class MirtilloWrapper(torch.utils.data.Dataset):
                     transforms[index] = v2.Normalize(
                         mean=[0.5, 0.5, 0.5], std=[0.5, 0.5, 0.5]
                     )
+                elif transform.startswith("resize:"):
+                    width, height = transform.replace("resize:", "").split(" ")
+                    transforms[index] = v2.Resize(size=[height, width])
                 elif transform in {"normalize-rgb-imagenet"}:
                     transforms[index] = normalize_rgb_imagenet_transform()
                 elif transform in {"normalize-rgb-clip"}:
