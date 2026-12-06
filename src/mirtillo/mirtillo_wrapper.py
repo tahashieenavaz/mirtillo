@@ -57,7 +57,7 @@ class MirtilloWrapper(torch.utils.data.Dataset):
             elif issubclass(transform, torchvision.transforms.v2._transform.Transform):
                 transforms[index] = transform()
 
-        return transforms
+        return v2.Compose(transforms)
 
     def _process_split(self, split: str, dataset: DatasetDict):
         if split is None:
