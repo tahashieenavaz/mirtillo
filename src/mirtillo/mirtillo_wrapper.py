@@ -41,9 +41,9 @@ class MirtilloWrapper(torch.utils.data.Dataset):
                         width, height = (
                             transform.replace("resize:", "").strip().split("|")
                         )
-                        width, height = float(width), float(height)
+                        width, height = int(width), int(height)
                     else:
-                        size = float(transform.replace("resize:", "").strip())
+                        size = int(transform.replace("resize:", "").strip())
                         width, height = size, size
 
                     transforms[index] = v2.Resize(size=[height, width])
