@@ -20,35 +20,33 @@ class MirtilloWrapper(torch.utils.data.Dataset):
         self.dataset = dataset
         self.split = self._process_split(split=split, dataset=dataset)
         self.type_key = self._determine_type_key(dataset=dataset)
+        self.transforms = self._process_transforms(transforms=transforms)
 
-        if transforms is not None:
-            for index, transform in enumerate(transforms):
-                if isinstance(transform, str):
-                    if transform in {"totensor", "tensor", "to-tensor", "to_tensor"}:
-                        transforms[index] = to_tensor_transform()
-                    elif transform in {"normalize-gray"}:
-                        transforms[index] = normalize_gray_transform(mean=0.5, std=0.5)
-                    elif transform in {"normalize-rgb"}:
-                        transforms[index] = v2.Normalize(
-                            mean=[0.5, 0.5, 0.5], std=[0.5, 0.5, 0.5]
-                        )
-                    elif transform in {"normalize-rgb-imagenet"}:
-                        transforms[index] = normalize_rgb_imagenet_transform()
-                    elif transform in {"normalize-rgb-clip"}:
-                        transforms[index] = normalize_rgb_clip_transform()
+    def _process_transforms(self, transforms: Optional[list]):
+        if transforms is None:
+            return None
 
-                elif isinstance(
-                    transform, torchvision.transforms.v2._transform.Transform
-                ):
-                    continue
-                elif issubclass(
-                    transform, torchvision.transforms.v2._transform.Transform
-                ):
-                    transforms[index] = transform()
-        if transforms:
-            self.transforms = torchvision.transforms.v2.Compose(transforms)
-        else:
-            self.transforms = None
+        for index, transform in enumerate(transforms):
+            if isinstance(transform, str):
+                if transform in {"totensor", "tensor", "to-tensor", "to_tensor"}:
+                    transforms[index] = to_tensor_transform()
+                elif transform in {"normalize-gray"}:
+                    transforms[index] = normalize_gray_transform(mean=0.5, std=0.5)
+                elif transform in {"normalize-rgb"}:
+                    transforms[index] = v2.Normalize(
+                        mean=[0.5, 0.5, 0.5], std=[0.5, 0.5, 0.5]
+                    )
+                elif transform in {"normalize-rgb-imagenet"}:
+                    transforms[index] = normalize_rgb_imagenet_transform()
+                elif transform in {"normalize-rgb-clip"}:
+                    transforms[index] = normalize_rgb_clip_transform()
+
+            elif isinstance(transform, torchvision.transforms.v2._transform.Transform):
+                continue
+            elif issubclass(transform, torchvision.transforms.v2._transform.Transform):
+                transforms[index] = transform()
+
+        return transforms
 
     def _process_split(self, split: str, dataset: DatasetDict):
         if split is None:
