@@ -34,20 +34,25 @@ normalized_cifar = mirtillo("cifar10", transforms=["totensor", "normalize-rgb-im
 cifar_splits = mirtillo("cifar10").get_splits()
 ```
 
-
 ## Dataset Mappings
 
-- cifar: uoft-cs/cifar10
-- cifar10: uoft-cs/cifar10
-- cifar100: uoft-cs/cifar100
-- mnist: ylecun/mnist
-- fashionmnist: zalando-datasets/fashion_mnist
-- fashion-mnist: zalando-datasets/fashion_mnist
-- fashion_mnist: zalando-datasets/fashion_mnist
-- tinyimagenet: zh-plus/tiny-imagenet
-- tiny-imagenet: zh-plus/tiny-imagenet
-- tiny_imagenet: zh-plus/tiny-imagenet
+| Dataset Alias | Hugging Face Dataset ID | Dataset Family | Task Type | Classes | Image Size | Channels | Description |
+|:---|:---|:---|:---|---:|:---:|---:|:---|
+| `cifar` | `uoft-cs/cifar10` | CIFAR-10 | Image Classification | 10 | 32×32 | 3 (RGB) | Natural object images |
+| `cifar10` | `uoft-cs/cifar10` | CIFAR-10 | Image Classification | 10 | 32×32 | 3 (RGB) | Natural object images |
+| `cifar100` | `uoft-cs/cifar100` | CIFAR-100 | Image Classification | 100 | 32×32 | 3 (RGB) | Fine-grained object categories |
+| `mnist` | `ylecun/mnist` | MNIST | Image Classification | 10 | 28×28 | 1 (Grayscale) | Handwritten digits |
+| `fashionmnist` | `zalando-datasets/fashion_mnist` | Fashion-MNIST | Image Classification | 10 | 28×28 | 1 (Grayscale) | Clothing and fashion items |
+| `fashion-mnist` | `zalando-datasets/fashion_mnist` | Fashion-MNIST | Image Classification | 10 | 28×28 | 1 (Grayscale) | Clothing and fashion items |
+| `fashion_mnist` | `zalando-datasets/fashion_mnist` | Fashion-MNIST | Image Classification | 10 | 28×28 | 1 (Grayscale) | Clothing and fashion items |
+| `tinyimagenet` | `zh-plus/tiny-imagenet` | Tiny ImageNet | Image Classification | 200 | 64×64 | 3 (RGB) | Diverse natural object images |
+| `tiny-imagenet` | `zh-plus/tiny-imagenet` | Tiny ImageNet | Image Classification | 200 | 64×64 | 3 (RGB) | Diverse natural object images |
+| `tiny_imagenet` | `zh-plus/tiny-imagenet` | Tiny ImageNet | Image Classification | 200 | 64×64 | 3 (RGB) | Diverse natural object images |
 
-### Blocked Datasets
+## Blocked Datasets
 
-- frgfm/imagenette
+The following datasets are explicitly blocked and should not be loaded or used.
+
+| Dataset ID | Status | Description |
+|:---|:---:|:---|
+| `frgfm/imagenette` | 🔴 Blocked | Dataset access is restricted. |
